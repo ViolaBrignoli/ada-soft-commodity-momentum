@@ -166,4 +166,3 @@ Generative AI (Claude, Anthropic) was used for code; the declaration is [`docs/A
 | 4.24-4.25 running time and resources | the section "Running time and resources" and `results/run_time.csv` |
 | 5 declaration of tools | `docs/AI_USE.md` and the paper's appendix |
 | 6 origin of code | `docs/AI_USE.md`, section 4 |
-| 7.3 negative results, no adjustment |
