@@ -1,0 +1,41 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# LaTeX build files (keep the .tex source and the final PDF)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Scratch output of run.py (the time of every step is kept in results/run_time.csv)
+logs/
+
+# Data. Yahoo Finance files are not redistributable (licence): the code downloads them.
+# The open-licence raw files (weather, positioning, El Nino) are a committed snapshot.
+data/raw/commodity_prices.csv
+data/raw/fx_daily.csv
+# Prepared tables and forecasts are rebuilt by code.
+data/processed/

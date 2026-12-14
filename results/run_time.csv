@@ -1,0 +1,32 @@
+step,stage,label,seconds,status,fast,python,machine,cpu_cores
+1,prepare,clean and align (weekly),3.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+2,prepare,features (weekly),7.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+3,prepare,features (daily),5.4,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+4,forecast,"walk-forward, main regime",544.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+5,forecast,"walk-forward, stacked regime (fast models)",61.0,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+6,evaluate,effective sample size,3.4,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+7,evaluate,"backtest, tests, tables, figures",384.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+8,studies,interaction check,3.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+9,studies,structured model and importance,41.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+10,studies,stacked against main,319.4,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+11,studies,regional weather attribution,7.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+12,studies,"daily analysis, one-week label",326.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+13,simulations,power analysis (fake data),378.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+14,simulations,sample-size simulation (fake data),91.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+15,robustness,NASA weather: clean and align,1.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+16,robustness,NASA weather: features,3.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+17,robustness,NASA weather: walk-forward (fast models),45.8,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+18,robustness,"NASA weather: backtest, tests, tables",165.1,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+19,robustness,NASA weather: regional attribution,5.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+20,robustness,ERA5 against NASA,1.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+21,robustness,three softs only: clean and align,1.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+22,robustness,three softs only: features,2.3,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+23,robustness,three softs only: walk-forward (fast models),43.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+24,robustness,"three softs only: backtest, tests, tables",128.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+25,robustness,three softs only: interaction check,2.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+26,robustness,13-week label: clean and align,1.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+27,robustness,13-week label: features,4.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+28,robustness,13-week label: walk-forward (fast models),48.3,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+29,robustness,"13-week label: backtest, tests, tables",159.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+30,tables,LaTeX tables of the paper,1.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+total,,all steps of this run,2796.0,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8

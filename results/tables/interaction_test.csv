@@ -1,0 +1,7 @@
+statistic,estimate,ci_low,ci_high,p_value,n
+"Hit rate in 'medium crowding, severe weather' minus all other trades, development years",-0.12125306649950857,-0.19759901211751965,-0.04924041686086828,0.0009995002498750624,285.0
+"Hit rate in 'medium crowding, severe weather' minus all other trades, TEST years (one-sided p)",0.0044357852687816335,-0.07425785973290058,0.077319266268246,0.5342328835582209,297.0
+"Hit rate in the chosen cell, test years",0.5151515151515151,0.4317252731350843,0.5894762557860449,,297.0
+"Hit rate in all other cells, test years",0.5107157298827335,0.4698137668079751,0.5507449658405321,,2473.0
+"Net Sharpe, momentum that skips the cell minus plain momentum, TEST years",-0.02915824468186226,-0.20977337392592374,0.12857555851468888,0.7222555488902219,
+"Chance of a worst cell this low among nine cells (development years, time-shift test)",0.37543859649122807,,,0.009995002498750625,

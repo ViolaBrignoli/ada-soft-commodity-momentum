@@ -1,0 +1,4 @@
+comparison,estimate,ci_low,ci_high,p_value,weeks,stacked_headline,primary_headline
+stacked headline minus plain momentum,0.1422352896897487,-0.5766523281141026,1.4690624241657735,0.7860427914417116,399,lasso|PCWF|filter,gp|PCWF|filter
+stacked headline minus primary headline,0.23003506084266548,-0.6028530893788306,1.5829838855819773,0.6746650669866027,399,lasso|PCWF|filter,gp|PCWF|filter
+primary headline minus plain momentum,-0.08779977115291679,-0.7413826100827445,0.5811491739423761,0.7936412717456509,399,lasso|PCWF|filter,gp|PCWF|filter

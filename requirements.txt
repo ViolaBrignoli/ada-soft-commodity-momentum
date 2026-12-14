@@ -1,0 +1,24 @@
+# Packages needed to run the code (Python 3.10 or newer).
+# Install with:  pip install -r requirements.txt
+# Versions are minimums; the code was developed and tested with the versions in the comments.
+
+numpy>=1.26              # tested with 2.5
+pandas>=2.2              # tested with 3.0
+scipy>=1.11              # tested with 1.18
+scikit-learn>=1.4        # tested with 1.9 (brings joblib, used by the simulations)
+matplotlib>=3.8          # tested with 3.11
+
+yfinance>=0.2.40         # Yahoo Finance prices and currencies (data_pull.py only)
+requests>=2.31           # CFTC, Open-Meteo, NASA POWER and NOAA downloads (data_pull.py only)
+
+# Notebooks
+jupyterlab>=4.0          # or open the notebooks in VS Code (needs ipykernel)
+ipykernel>=6.29
+
+# Tests (python -m pytest tests)
+pytest>=8.0              # tested with 9.1
+
+# LSTM model (optional: without PyTorch the other five models still run and the report says so).
+# On a machine without a GPU the CPU build is enough:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2

@@ -1,0 +1,14 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc}
+\toprule
+ & \multicolumn{5}{c}{AUC by feature set} & \multicolumn{3}{c}{H1 (daily): PCWF minus P} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+Model & P & PC & PW & PF & PCWF & $\Delta$AUC & 95\% interval & $p$ \\
+\midrule
+Ridge & 0.521 & \textbf{0.523} & 0.514 & 0.510 & 0.512 & $-$0.009 & [$-$0.026, 0.007] & 0.259 \\
+Lasso & \textbf{0.515} & 0.512 & 0.509 & 0.514 & 0.509 & $-$0.006 & [$-$0.028, 0.017] & 0.605 \\
+Logit & 0.517 & \textbf{0.518} & 0.514 & 0.509 & 0.512 & $-$0.005 & [$-$0.022, 0.011] & 0.544 \\
+Boosting & \textbf{0.519} & 0.513 & 0.514 & 0.518 & 0.511 & $-$0.008 & [$-$0.027, 0.011] & 0.421 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+{\scriptsize One row per trading day{,} label = the next 5 trading days; test years 2019--2026 (13{,}450 labelled trades). The 38{,}070 labelled rows are worth about 7{,}620 independent observations (average uniqueness 0.20). Intervals: 95\% circular block bootstrap (65-day blocks).}

@@ -1,0 +1,24 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc}
+\toprule
+ & & \multicolumn{3}{c}{Mean AUC lost when shuffled} & Years with \\
+\cmidrule(lr){3-5}
+Model & Feature group & 2012--2026 & 2012--2018 & 2019--2026 & a loss (\%) \\
+\midrule
+Logit, all features & Prices & \phantom{$-$}0.025 & \phantom{$-$}0.015 & \phantom{$-$}0.033 & 87 \\
+ & Positioning & \phantom{$-$}0.003 & $-$0.001 & \phantom{$-$}0.007 & 67 \\
+ & Weather and climate & \phantom{$-$}0.003 & $-$0.006 & \phantom{$-$}0.011 & 47 \\
+ & Weather in time & \phantom{$-$}0.007 & \phantom{$-$}0.012 & \phantom{$-$}0.001 & 73 \\
+ & Currencies & \phantom{$-$}0.000 & \phantom{$-$}0.006 & $-$0.006 & 47 \\
+\addlinespace
+Boosting, all features & Prices & \phantom{$-$}0.010 & \phantom{$-$}0.010 & \phantom{$-$}0.010 & 80 \\
+ & Positioning & \phantom{$-$}0.000 & $-$0.003 & \phantom{$-$}0.003 & 73 \\
+ & Weather and climate & \phantom{$-$}0.002 & $-$0.008 & \phantom{$-$}0.011 & 53 \\
+ & Weather in time & \phantom{$-$}0.002 & \phantom{$-$}0.006 & $-$0.001 & 53 \\
+ & Currencies & \phantom{$-$}0.001 & \phantom{$-$}0.002 & \phantom{$-$}0.000 & 47 \\
+\addlinespace
+Structured logit & Prices & \phantom{$-$}0.033 & \phantom{$-$}0.016 & \phantom{$-$}0.047 & 93 \\
+ & Crowding $\times$ weather cells & \phantom{$-$}0.004 & \phantom{$-$}0.003 & \phantom{$-$}0.005 & 53 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+{\scriptsize Permutation importance: in each test year the values of one feature group are shuffled across rows (10 repeats) and the fall in AUC is recorded. A positive number means the group helps the forecast; a negative number means shuffling it \emph{improved} the forecast. Fifteen test years (2012--2026); percentages are shares of years with a positive loss.}

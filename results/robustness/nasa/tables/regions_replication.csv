@@ -1,0 +1,2 @@
+region_variable_pairs,share_same_sign_dev_test,spearman_dev_test,spearman_p,tests_all_years,significant_unadjusted_5pct,significant_after_holm_5pct,expected_false_positives_unadjusted
+26,0.4230769230769231,-0.01811965811965812,0.9299915499103084,35,3,0,1.75

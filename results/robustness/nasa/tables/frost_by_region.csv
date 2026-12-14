@@ -1,0 +1,14 @@
+region,commodity,frost_days,weeks_with_frost,weeks,coldest_night_C,coldest_night_jul2021_C
+ivory_coast_cocoa,cocoa,0,0,1651,11.89,20.55
+ghana_cocoa,cocoa,0,0,1651,13.09,19.04
+minas_gerais_coffee,coffee,1,1,1651,1.45,3.05
+central_highlands_coffee,coffee,0,0,1651,10.84,19.72
+centre_south_sugar,sugar,0,0,1651,2.58,3.42
+maharashtra_sugar,sugar,0,0,1651,9.19,20.89
+sao_paulo_orange_juice,orange_juice,0,0,1651,2.67,3.85
+florida_orange_juice,orange_juice,185,108,1651,-6.48,22.01
+iowa_corn,corn,5081,902,1651,-38.23,13.8
+illinois_soybeans,soybeans,4631,866,1651,-30.91,12.05
+mato_grosso_soybeans,soybeans,0,0,1651,8.74,12.56
+kansas_wheat,wheat,4200,793,1651,-22.84,15.87
+krasnodar_wheat,wheat,3449,729,1651,-25.97,16.3

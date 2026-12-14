@@ -1,0 +1,9 @@
+regime,training set,nominal_rows,mean_uniqueness,effective_rows
+primary (52-week trade),labels known before 2012 (first development fit),2537,0.2548778084351596,646.625
+primary (52-week trade),labels known before 2019 (first test fit),5089,0.2525790921595598,1285.375
+primary (52-week trade),labels known before 2026 (last test fit),7642,0.2517747317456163,1924.0625
+primary (52-week trade),all labelled rows,7887,0.2520603524787625,1988.0
+stacked (13/26/52-week trades),labels known before 2012 (first development fit),7613,0.08493694995402568,646.6249999999975
+stacked (13/26/52-week trades),labels known before 2019 (first test fit),15266,0.08420077891452273,1285.409090909104
+stacked (13/26/52-week trades),labels known before 2026 (last test fit),22925,0.08393055417864495,1924.1079545454356
+stacked (13/26/52-week trades),all labelled rows,23660,0.0840236686390523,1987.9999999999777

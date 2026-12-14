@@ -1,0 +1,14 @@
+region,commodity,growth_months,frost_months,basis
+ivory_coast_cocoa,cocoa,Jan Feb Jun Jul Aug,none,"rain at flowering of the Oct-Mar main crop (Jun-Aug) and in the Jan-Feb dry season that sets the Apr-Sep mid-crop (Reuters/farmer reports; Albright et al. 2026, Harvard Salata Institute)"
+ghana_cocoa,cocoa,Jan Feb Jun Jul Aug,none,as Ivory Coast: heavy rain at flowering and dry-season drought explain about two thirds of the variation of Ghana's output (Albright et al. 2026)
+minas_gerais_coffee,coffee,Sep Oct,Jun Jul Aug,"main flowering in September and October (USDA FAS, Brazil Coffee Annual 2026); core frost season early June to mid-August (AccuWeather; Cepea)"
+central_highlands_coffee,coffee,Jan Feb Mar Apr,none,"robusta: dry season January-April, irrigation and the blossom showers of February-March (Frontiers in Environmental Science 2022; Agricultural Water Management 2018)"
+centre_south_sugar,sugar,Jan Feb Mar Dec,Jun Jul Aug,"cane grows in the rainy season, rain strengthening from December to March; January-March dryness cuts the yield (Safras & Mercado; G1/Tridge); winter cold and frost damage buds"
+maharashtra_sugar,sugar,Jun Jul Aug Sep,none,the June-September monsoon feeds the cane (Safras & Mercado; MSF Sugar)
+sao_paulo_orange_juice,orange_juice,Aug Sep Oct,none,"flowering after the first rains of August to October and the fruit set that follows (Fundecitrus crop forecasts 2023, 2026)"
+florida_orange_juice,orange_juice,Feb Mar Apr,Jan Feb Dec,"bloom from mid-February to early April (UF/IFAS CREC); freezes, mainly December-February, shaped the whole Florida citrus belt (UF/IFAS Citrus Production Guide)"
+iowa_corn,corn,Jul Aug,none,"silking and pollination in July, grain filling in August (USDA NASS Iowa Crop Progress; Iowa State Extension)"
+illinois_soybeans,soybeans,Jul Aug,none,"bloom in July, pod setting from mid-July to mid-August (USDA NASS Illinois Crop Progress)"
+mato_grosso_soybeans,soybeans,Jan Feb Dec,none,"planting September-December, flowering, pod setting and pod filling December-February (Brazilian planting calendar, MAPA; DTN South America)"
+kansas_wheat,wheat,Apr May Jun,none,"jointing in April, heading in May, colouring and harvest in June (USDA NASS Kansas Crop Progress)"
+krasnodar_wheat,wheat,Apr May Jun,Jan Feb Dec,"heat and dryness in April-June decide the southern Russian crop (USDA FAS 2012, 2025; JRC 2024); winter frost on uncovered fields (Moscow Times 2012; USDA FAS 2025)"
