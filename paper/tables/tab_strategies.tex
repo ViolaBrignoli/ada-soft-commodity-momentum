@@ -1,0 +1,19 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begingroup\sbox2{\begin{tabular}{lcccccccc}
+\toprule
+Model & P & PC & PW & PF & PCWF & PWT & PCWFT & Mean \\
+\midrule
+Ridge & 0.48 / 0.59 & 0.54 / 0.61 & 0.51 / 0.58 & 0.36 / 0.47 & 0.55 / 0.56 & 0.47 / 0.67 & 0.54 / 0.71 & 0.55 \\
+Lasso & 0.34 / 0.31 & 0.34 / 0.31 & 0.32 / 0.21 & 0.38 / 0.33 & 0.32 / 0.21 & 0.18 / 0.07 & 0.18 / 0.07 & 0.26 \\
+Logit & 0.44 / 0.50 & 0.44 / 0.58 & 0.52 / 0.67 & 0.22 / 0.27 & 0.57 / 0.69 & 0.38 / 0.66 & 0.44 / 0.69 & 0.50 \\
+Boosting & 0.41 / 0.08 & 0.24 / 0.13 & 0.51 / 0.69 & 0.19 / $-$0.03 & 0.34 / 0.42 & 0.23 / 0.52 & 0.35 / 0.55 & 0.33 \\
+Gaussian process & $-$0.23 / $-$0.20 & 0.00 / $-$0.01 & $-$0.13 / $-$0.13 & 0.10 / 0.22 & \textbf{0.13 / 0.16} & 0.20 / 0.17 & 0.41 / 0.35 & 0.07 \\
+LSTM & 0.43 / 0.52 & 0.49 / 0.63 & 0.71 / 0.82 & 0.17 / 0.14 & 0.43 / 0.69 & 0.15 / 0.14 & 0.20 / 0.32 & 0.42 \\
+\midrule
+Mean & 0.30 & 0.36 & 0.44 & 0.24 & 0.42 & 0.32 & 0.40 & 0.35 \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
+\endgroup
+\par\smallskip
+{\scriptsize Net Sharpe ratio in 2019--2026 (5 basis points per unit traded), filter mode / signed mode. Bold: the headline strategy, chosen on 2012--2018. Plain momentum: 0.22; buy and hold: 0.78. The mean averages the filter and signed strategies of the row or column.}

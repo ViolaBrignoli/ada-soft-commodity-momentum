@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
+\begingroup\sbox2{\begin{tabular}{lccc}
 \toprule
 Comparison (net Sharpe ratios, 2019--2026) & Difference & 95\% interval & $p$ \\
 \midrule
@@ -13,6 +13,7 @@ Prices + weather + weather in time $-$ prices + weather & \phantom{$-$}0.33 & [$
 Plain momentum $-$ buy and hold & $-$0.56 & [$-$1.39, 0.22] & 0.172 \\
 Headline Sharpe ratio itself (null: zero) & \phantom{$-$}0.13 & [$-$0.57, 0.93] & 0.735 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
-{\scriptsize Circular block bootstrap, 13-week blocks, 5,000 draws, weeks resampled with all the commodities together; $p$ two-sided from the centred bootstrap. 10 comparisons were reported; only the first was pre-specified.}
+{\scriptsize Circular block bootstrap, 13-week blocks, 5,000 draws, weeks resampled with all the commodities together; $p$ two-sided from the centred bootstrap. 10 comparisons are reported; the first is the main test (H2).}

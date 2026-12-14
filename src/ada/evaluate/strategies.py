@@ -3,7 +3,7 @@ strategies.py
 =============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Turns convictions into portfolios and portfolios into returns.
 

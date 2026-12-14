@@ -30,3 +30,19 @@ step,stage,label,seconds,status,fast,python,machine,cpu_cores
 29,robustness,"13-week label: backtest, tests, tables",159.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
 30,tables,LaTeX tables of the paper,1.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
 total,,all steps of this run,2796.0,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+1,studies,interaction check,5.0,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+2,studies,structured model and importance,63.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+3,studies,stacked against main,615.7,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+4,studies,regional weather attribution,12.4,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+5,studies,"daily analysis, one-week label",335.8,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+6,studies,is weather already in the price?,5.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+7,tables,LaTeX tables of the paper,1.8,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+total,,all steps of this run,1040.2,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+1,studies,interaction check,3.5,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+2,studies,structured model and importance,44.3,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+3,studies,stacked against main,335.9,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+4,studies,regional weather attribution,8.3,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+5,studies,"daily analysis, one-week label",334.0,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+6,studies,is weather already in the price?,5.8,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+7,tables,LaTeX tables of the paper,1.6,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8
+total,,all steps of this run,733.4,ok,0,3.13.7,macOS-26.6.2-arm64-arm-64bit-Mach-O,8

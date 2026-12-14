@@ -3,7 +3,7 @@ data_pull.py
 ============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Stage 1 of the pipeline: gets ALL raw data onto disk, from this one script.
 

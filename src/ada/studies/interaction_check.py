@@ -5,7 +5,7 @@ interaction_check.py
 Stage 5 (exploratory): does the crowding x weather pattern replicate out of sample?
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 WHY. The descriptive grid of the project (diagnostics.two_way_table) shows that the
 share of momentum trades that profit depends on speculative crowding AND on the
@@ -32,7 +32,7 @@ HOW. Nothing is tuned on the test years.
        * the same by asset.
 
 STATUS. Exploratory. The test years were already looked at in the main
-analysis, so this is NOT one of the two pre-registered tests, and nine cells
+analysis, so this is NOT one of the two main tests, and nine cells
 were examined. It is reported next to them, never in place of them.
 
 Run:   python -m ada.studies.interaction_check

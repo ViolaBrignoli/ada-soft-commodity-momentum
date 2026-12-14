@@ -3,7 +3,7 @@ synthetic.py
 ============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Generator of fake raw data in the format of the real files, for testing (tests/) and for the power analysis
 (studies/power.py).

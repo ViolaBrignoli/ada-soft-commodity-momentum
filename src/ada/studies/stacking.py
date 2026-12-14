@@ -3,7 +3,7 @@ stacking.py
 ===========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Stage 5 (exploratory): does training on several momentum signals at once help, and how many
 independent observations does the project really have?
@@ -18,7 +18,7 @@ TWO QUESTIONS, ONE MODULE
    all labels is the effective number of independent observations. With weekly rows and a 4-week
    horizon it is about a quarter of the row count.
 
-2. STACKED SIGNALS. The pre-registered trade follows the 52-week momentum. The same Friday can also be
+2. STACKED SIGNALS. The main trade follows the 52-week momentum. The same Friday can also be
    judged under 13- and 26-week momentum: the side of the trade changes, so the label changes, while
    crowding and weather are the same. The stacked regime trains each model on all three trades
    (about three times the rows, plus one feature giving the lookback) and then scores ONLY the 52-week
@@ -32,7 +32,7 @@ TWO QUESTIONS, ONE MODULE
    stacked regime is therefore reported as an ablation of the training design, never as "three times
    the data".
 
-STATUS. Exploratory, like the other studies. The pre-registered tests (stage 4) do not depend on it. Nothing
+STATUS. Exploratory, like the other studies. The main tests (stage 4) do not depend on it. Nothing
 here is tuned on the test years.
 
 Run:   python -m ada.studies.stacking                  # everything (needs predictions.csv and predictions_stacked.csv)

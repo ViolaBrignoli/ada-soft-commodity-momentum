@@ -1,18 +1,19 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccccc}
+\begingroup\sbox2{\begin{tabular}{llcccccc}
 \toprule
 Region & Weather variable & Shock weeks & Hit rate in shock weeks (\%) & Other weeks (\%) & Gap (points) & $p$ & Holm $p$ \\
 \midrule
-Central highlands coffee & temperature & 188 & 62.8 & 49.8 & \phantom{$-$}13.0 & 0.021 & 1.000 \\
-Florida orange juice & water balance & 368 & 44.6 & 54.1 & $-$9.5 & 0.029 & 1.000 \\
-Central highlands coffee & rain & 489 & 57.1 & 48.2 & \phantom{$-$}8.9 & 0.031 & 1.000 \\
-Sao paulo orange juice & water balance & 464 & 47.0 & 53.7 & $-$6.7 & 0.073 & 1.000 \\
-Florida orange juice & rain & 390 & 45.9 & 53.6 & $-$7.7 & 0.075 & 1.000 \\
-Sao paulo orange juice & temperature & 61 & 37.7 & 51.6 & $-$13.9 & 0.081 & 1.000 \\
-Ecuador cocoa & temperature & 500 & 49.4 & 42.5 & \phantom{$-$}6.9 & 0.132 & 1.000 \\
-Ivory coast cocoa & water balance & 476 & 42.6 & 47.4 & $-$4.7 & 0.203 & 1.000 \\
-Iowa corn & rain & 422 & 55.0 & 48.8 & \phantom{$-$}6.1 & 0.205 & 1.000 \\
-Sao paulo orange juice & rain & 454 & 48.0 & 52.8 & $-$4.8 & 0.238 & 1.000 \\
+Central Highlands (coffee) & temperature & 188 & 62.8 & 49.8 & \phantom{$-$}13.0 & 0.021 & 1.000 \\
+Florida (orange juice) & water balance & 368 & 44.6 & 54.1 & $-$9.5 & 0.029 & 1.000 \\
+Central Highlands (coffee) & rain & 489 & 57.1 & 48.2 & \phantom{$-$}8.9 & 0.031 & 1.000 \\
+S\~ao Paulo (orange juice) & water balance & 464 & 47.0 & 53.7 & $-$6.7 & 0.073 & 1.000 \\
+Florida (orange juice) & rain & 390 & 45.9 & 53.6 & $-$7.7 & 0.075 & 1.000 \\
+S\~ao Paulo (orange juice) & temperature & 61 & 37.7 & 51.6 & $-$13.9 & 0.081 & 1.000 \\
+Ecuador (cocoa) & temperature & 500 & 49.4 & 42.5 & \phantom{$-$}6.9 & 0.132 & 1.000 \\
+Ivory Coast (cocoa) & water balance & 476 & 42.6 & 47.4 & $-$4.7 & 0.203 & 1.000 \\
+Iowa (corn) & rain & 422 & 55.0 & 48.8 & \phantom{$-$}6.1 & 0.205 & 1.000 \\
+S\~ao Paulo (orange juice) & rain & 454 & 48.0 & 52.8 & $-$4.8 & 0.238 & 1.000 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize The ten smallest $p$-values among all region $\times$ variable tests (all years). A shock week has a 13-week anomaly of at least one standard deviation in either direction. Holm: adjusted for the whole family of tests; read it, not the raw $p$.}

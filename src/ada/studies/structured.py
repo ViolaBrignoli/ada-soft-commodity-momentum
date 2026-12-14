@@ -5,7 +5,7 @@ structured.py
 Stage 5 (exploratory): a model built around the hypothesis, and what the models actually use.
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 WHY. The six models of the main analysis are flexible: with all the features of PCWF
 they can in principle find ANY pattern, but 3,000 noisy training rows are too few to
@@ -28,7 +28,7 @@ is given exactly that hypothesis, and asks two questions.
     not at all, is not a dependable source of forecasts.
 
 STATUS. Exploratory (the test years were already looked at in the main analysis):
-reported next to the two pre-registered tests, not instead of them. Only the logistic
+reported next to the two main tests, not instead of them. Only the logistic
 regression and gradient boosting are used, because their fit can be done once and
 applied to many shuffled copies of the test year; the other models are slower.
 

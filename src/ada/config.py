@@ -3,7 +3,7 @@ config.py
 =========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Every setting that more than one module needs lives here, so nothing is
 copied between files (course requirement 4.9) and every choice that affects
@@ -27,18 +27,18 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = Path(os.environ.get("ADA_WORKDIR", ROOT))
 
 # UNIVERSE and WEATHER_SOURCE select the variant of the analysis. The defaults are the main analysis; the other
-# values exist for the pre-specified robustness runs. Each variant has its own prepared data and writes its tables
+# values exist for the robustness runs. Each variant has its own prepared data and writes its tables
 # and figures under results/robustness/<variant>/, so the main results are never overwritten.
 #   UNIVERSE        ag7 (default)   seven agricultural futures: the softs of the proposal (cocoa, coffee, sugar) plus
 #                                   orange juice, corn, wheat and soybeans. Cotton, the fourth soft of the proposal,
 #                                   was dropped on 10 December 2026, before any result of this design existed, because
-#                                   Yahoo Finance no longer serves its price history (docs/PRESPEC.md, section 2).
+#                                   Yahoo Finance no longer serves its price history.
 #                   softs3          the three softs of the proposal alone (the comparison with the first analysis)
 #   WEATHER_SOURCE  era5 (default)  Open-Meteo / ERA5 reanalysis
 #                   nasa            NASA POWER (MERRA-2) reanalysis: the robustness check on the weather source
 #   HORIZON         4 (default)     the label asks whether the trade profits over the next 4 weeks
 #                   13              the same question over 13 weeks: weather that acts slowly on prices has a quarter
-#                                   to work in (the horizon check of the weather-in-time design, docs/PRESPEC.md, section 10)
+#                                   to work in (the horizon check of the weather-in-time design)
 # Choose them from the terminal:  ADA_WEATHER_SOURCE=nasa python -m ada.prep.features
 UNIVERSE = os.environ.get("ADA_UNIVERSE", "ag7")
 WEATHER_SOURCE = os.environ.get("ADA_WEATHER_SOURCE", "era5")
@@ -68,7 +68,7 @@ TABLE_DIR = RESULTS_DIR / "tables"
 # Universe and dates
 # ---------------------------------------------------------------------------
 SOFTS = ["cocoa", "coffee", "sugar"]                              # the softs of the approved proposal (cotton: see above)
-EXTENSION_ASSETS = ["orange_juice", "corn", "wheat", "soybeans"]   # added to widen the sample (docs/PRESPEC.md)
+EXTENSION_ASSETS = ["orange_juice", "corn", "wheat", "soybeans"]   # added to widen the sample
 ASSETS = SOFTS if UNIVERSE == "softs3" else SOFTS + EXTENSION_ASSETS
 GROUP_OF = {a: ("original softs" if a in SOFTS else "added assets") for a in SOFTS + EXTENSION_ASSETS}
 
@@ -91,7 +91,7 @@ COT_NAME_FRAGMENTS = {"cocoa": "COCOA", "coffee": "COFFEE", "sugar": "SUGAR"}
 COT_URL = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"  # Legacy, Futures-Only
 
 # Added assets (data_pull.py pulls them into the same raw files as the softs).
-# Selection rule, fixed before any result was looked at (docs/PRESPEC.md): US-listed futures on an
+# Selection rule: US-listed futures on an
 # agricultural commodity whose price is driven by weather in identifiable growing regions, with a continuous
 # Yahoo series from 2000 and a CFTC Legacy Futures-Only report. The CFTC contract-market code is used instead
 # of a name fragment: "WHEAT" alone matches Chicago, Kansas City and Minneapolis wheat, and the Chicago name
@@ -161,7 +161,7 @@ MIN_EXPECTED_WEATHER_DAYS = 11000   # WEATHER_START_DATE to END_DATE is about 11
 # farmers sell more of their crop. Each pair is (Yahoo ticker, orientation): +1 if the quote is dollars per unit of
 # the currency (the currency gets stronger when the number rises), -1 if it is units of the currency per dollar.
 # "Strength" below is always the value of the producer currency in dollars. Fixed before any result was seen,
-# by production share (docs/PRESPEC.md); each commodity averages the currencies listed for it.
+# by production share; each commodity averages the currencies listed for it.
 FX_PAIRS = {"brl": ("BRL=X", -1), "cop": ("COP=X", -1), "inr": ("INR=X", -1), "thb": ("THB=X", -1),
             "eur": ("EURUSD=X", +1), "aud": ("AUDUSD=X", +1), "cad": ("CAD=X", -1), "rub": ("RUB=X", -1)}
 FX_BY_ASSET = {"cocoa": ["eur"],                     # Ivory Coast: CFA franc, pegged to the euro
@@ -219,7 +219,7 @@ ANOMALY_CLIP = 5.0               # weather z-scores are clipped to +-5
 WEATHER_WINDOWS = (4, 13)        # weeks over which rain, temperature and water-balance anomalies are built
 EXTREME_WINDOW = 13              # weeks over which frost and heat days are counted
 
-# Weather in time (docs/PRESPEC.md, section 10). Two things the plain 4- and 13-week anomalies cannot see:
+# Weather in time. Two things the plain 4- and 13-week anomalies cannot see:
 #   WHEN   a frost or a drought damages a crop only in its critical months, so an anomaly that is averaged over a window
 #          of any 13 weeks of the year is diluted by the weeks in which it does not matter. Each anomaly is therefore
 #          also given weighted by the share of its window that falls inside the critical season of the region.
@@ -292,7 +292,7 @@ CURRENCY_FEATURES = FX_LEVEL + ["dir_" + x for x in FX_LEVEL]
 DIRECTION_BASES = ["mom_4", "mom_13", "mom_26", "crowd_z", "crowd_chg_4"] + WEATHER_LEVEL + TIME_LEVEL + FX_LEVEL
 
 # The feature sets of the ablation: what does each information source add to prices alone?
-# PCWF is the full set of the pre-specified question (H1, H2). PWT and PCWFT add the weather-in-time group T to the weather
+# PCWF is the full set of the main question (H1, H2). PWT and PCWFT add the weather-in-time group T to the weather
 # block: the question there is whether WHEN and HOW LONG weather acted adds anything to the weather anomalies alone.
 FEATURE_SETS = {
     "P": PRICE_FEATURES,
@@ -312,7 +312,7 @@ FEATURE_SET_LABELS = {
     "PWT": "Prices + weather and climate + weather in time",
     "PCWFT": "All sources + weather in time",
 }
-CORE_SETS = ["P", "PC", "PW", "PF", "PCWF"]     # the sources of the pre-specified question (H1, H2)
+CORE_SETS = ["P", "PC", "PW", "PF", "PCWF"]     # the sources of the main question (H1, H2)
 TIME_SETS = ["PWT", "PCWFT"]                    # the same with the weather-in-time group T (H3)
 BASE_SET, FULL_SET = "P", "PCWF"     # the headline contrast is FULL_SET minus BASE_SET
 TIME_BASE_SET, TIME_SET = "PW", "PWT"   # the weather-in-time contrast (H3) is TIME_SET minus TIME_BASE_SET
@@ -324,7 +324,7 @@ SAMPLE_SET = "PCWFT"                 # a row is kept only if every feature of th
 LABEL_HORIZON = int(HORIZON)      # weeks: "does the momentum trade profit over the next 4 weeks?" (13 in the horizon check)
 TARGET_CLIP = 3.0                 # clip of the volatility-adjusted payoff used as regression target
 # Stacked signals (stacking.py): the same trade judged under several momentum lookbacks.
-PRIMARY_LOOKBACK = 52             # weeks: the pre-registered trade (sign of the 12-month return)
+PRIMARY_LOOKBACK = 52             # weeks: the main trade (sign of the 12-month return)
 STACK_LOOKBACKS = (13, 26, 52)    # weeks: trades used for TRAINING in the stacked regime
 STACK_EXTRA_FEATURES = ["lookback_yrs"]   # tells the model which lookback a training row belongs to
 DEV_YEARS = list(range(2012, 2019))    # walk-forward used to choose among models

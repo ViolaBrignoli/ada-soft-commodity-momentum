@@ -3,9 +3,9 @@ daily.py
 ========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
-Stage 5 study (pre-specified in docs/PRESPEC.md): the same question with a ONE-WEEK label and one row per trading day.
+Stage 5 study: the same question with a ONE-WEEK label and one row per trading day.
 
 THE IDEA. The main analysis judges a momentum trade over 4 weeks, which leaves about 2,000 independent labels for
 seven commodities in 26 years. The same trade can be judged over the next 5 trading days: there are then about five

@@ -1,0 +1,26 @@
+\begingroup\sbox2{\begin{tabular}{lccc}
+\toprule
+Model & PC $-$ P & H1: PCWF $-$ P & H3: PWT $-$ PW \\
+\midrule
+\multicolumn{4}{l}{\textit{NASA POWER weather instead of ERA5 (seven commodities, 4-week label)}} \\
+Ridge & \phantom{$-$}0.011 [$-$0.001, 0.022] & \phantom{$-$}0.013 [$-$0.016, 0.042] & \phantom{$-$}0.007 [$-$0.010, 0.024] \\
+Lasso & \phantom{$-$}0.000 [0.000, 0.000] & $-$0.008 [$-$0.025, 0.005] & \phantom{$-$}0.020 [0.000, 0.041] \\
+Logit & \phantom{$-$}0.010 [$-$0.008, 0.027] & \phantom{$-$}0.014 [$-$0.016, 0.043] & \phantom{$-$}0.002 [$-$0.018, 0.023] \\
+Boosting & \phantom{$-$}0.008 [$-$0.014, 0.028] & \phantom{$-$}0.023 [$-$0.011, 0.057] & \phantom{$-$}0.001 [$-$0.024, 0.025] \\
+\midrule
+\multicolumn{4}{l}{\textit{Cocoa, coffee and sugar only (4-week label)}} \\
+Ridge & \phantom{$-$}0.003 [$-$0.039, 0.041] & $-$0.049 [$-$0.099, 0.000] & \phantom{$-$}0.022 [0.001, 0.042] \\
+Lasso & $-$0.002 [$-$0.032, 0.024] & \phantom{$-$}0.011 [$-$0.037, 0.057] & \phantom{$-$}0.000 [0.000, 0.000] \\
+Logit & \phantom{$-$}0.000 [$-$0.044, 0.039] & $-$0.042 [$-$0.096, 0.007] & \phantom{$-$}0.025 [0.003, 0.047] \\
+Boosting & \phantom{$-$}0.038 [$-$0.006, 0.080] & $-$0.011 [$-$0.075, 0.054] & \phantom{$-$}0.033 [$-$0.006, 0.070] \\
+\midrule
+\multicolumn{4}{l}{\textit{13-week label (seven commodities, ERA5)}} \\
+Ridge & \phantom{$-$}0.019 [0.000, 0.038] & $-$0.003 [$-$0.046, 0.037] & \phantom{$-$}0.032 [0.009, 0.053] \\
+Lasso & \phantom{$-$}0.000 [0.000, 0.000] & $-$0.006 [$-$0.050, 0.036] & \phantom{$-$}0.010 [$-$0.003, 0.034] \\
+Logit & \phantom{$-$}0.042 [0.019, 0.064] & \phantom{$-$}0.019 [$-$0.030, 0.064] & \phantom{$-$}0.016 [$-$0.005, 0.038] \\
+Boosting & \phantom{$-$}0.040 [0.017, 0.062] & \phantom{$-$}0.029 [$-$0.028, 0.086] & $-$0.010 [$-$0.041, 0.018] \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
+\par\smallskip
+{\scriptsize Change in out-of-sample AUC (2019--2026) with 95\% block-bootstrap intervals (13-week blocks; 26-week blocks for the 13-week label). Each run has its own data and its own fits; only the models that run quickly are included. Only the H1 and H3 columns are tests; the first column is a secondary comparison.}

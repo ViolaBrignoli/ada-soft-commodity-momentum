@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc}
+\begingroup\sbox2{\begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{5}{c}{AUC by feature set} & \multicolumn{3}{c}{H1: PCWF minus P} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-9}
@@ -11,6 +11,7 @@ Boosting & 0.518 & 0.526 & \textbf{0.531} & 0.499 & 0.522 & \phantom{$-$}0.004 &
 Gaussian process & 0.518 & 0.523 & 0.521 & 0.520 & 0.525 & \phantom{$-$}0.007 & [$-$0.022, 0.034] & 0.621 \\
 LSTM & 0.535 & 0.533 & 0.546 & 0.511 & \textbf{0.548} & \phantom{$-$}0.013 & [$-$0.026, 0.048] & 0.481 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Out-of-sample AUC on the 2019--2026 test years (2{,}770 labelled trades; 0.5 = no skill). Bold: highest AUC of the row. P = prices{,} PC = + positioning{,} PW = + weather and climate{,} PF = + currencies{,} PCWF = all of them. Intervals: 95\% circular block bootstrap (13-week blocks{,} 2{,}000 draws); $p$ two-sided.}

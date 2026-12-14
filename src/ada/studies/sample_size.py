@@ -5,7 +5,7 @@ sample_size.py
 Stage 5 (supplementary, fake data): how many training rows does a model need to find a crowding x weather pattern?
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 WHY. In the real data the flexible models do not improve on prices alone. Two readings
 are possible: the pattern does not exist, or it exists but the models cannot learn it from

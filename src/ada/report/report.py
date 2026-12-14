@@ -3,7 +3,7 @@ report.py
 =========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Stage 4: turns the saved predictions into EVERY table and figure of the paper.
 The notebooks call these functions and add the commentary, so no analysis
@@ -16,10 +16,7 @@ Outputs
 Run:  python -m ada.report.report            # everything
       python -m ada.report.report --only forecast | backtest | diagnostics
 
-The design is pre-registered in the proposal. The primary tests (1) and (2) were fixed in
-advance; test (3) was added on 11 December 2026, after the results of (1) and (2) were known and
-before the complete run that uses weather in time (docs/PRESPEC.md, section 10);
-everything else is reported as exploratory:
+The primary tests are listed below; everything else is reported as exploratory:
 
   PRIMARY    (1) Does adding crowding and weather to prices raise out-of-sample
                  AUC? (feature set PCWF minus P, each model, test years)

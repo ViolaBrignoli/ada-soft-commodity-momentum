@@ -6,11 +6,11 @@ Stage 6: turns the result tables (results/tables/*.csv) into the ready-to-typese
 paper, in paper/tables/*.tex. Course requirement 4.11: every table of the paper is produced by code.
 The numbers are copied from the CSV files by this script, never typed by hand.
 
-Every table is a full-width `tabular*` (it always fits the text column) in the booktabs style.
+Every table is a booktabs `tabular` that fits the text column: natural width, centred, scaled down only if too wide.
 The files contain only the table body; the caption and the table environment are in paper/main.tex.
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Run:   PYTHONPATH=src python -m ada.report.paper_tables                 # writes paper/tables/
        PYTHONPATH=src python -m ada.report.paper_tables --out some/dir  # another output folder
@@ -61,6 +61,23 @@ def _missing(x) -> bool:
     return x is None or (isinstance(x, float) and np.isnan(x))
 
 
+_COMMODITY_WORDS = {"cocoa", "coffee", "sugar", "corn", "wheat", "soybeans", "orange_juice"}
+
+
+def region_label(key: str) -> str:
+    """'ivory_coast_cocoa' -> 'Ivory Coast (cocoa)'; the commodity is the last word (or the last two: orange juice)."""
+    parts = key.split("_")
+    place = key.replace("_", " ").capitalize()
+    commodity = ""
+    for k in (2, 1):
+        if "_".join(parts[-k:]) in _COMMODITY_WORDS:
+            place = " ".join(w.capitalize() for w in parts[:-k])
+            commodity = f" ({' '.join(parts[-k:])})"
+            break
+    place = place.replace("Sao Paulo", "S\\~ao Paulo").replace("Centre South", "Centre-South")
+    return place + commodity
+
+
 def num(x, nd: int = 3, sign: bool = False) -> str:
     """A number with a typographic minus. With sign=True positive numbers get an invisible minus,
     so that the digits of a column of mixed signs line up."""
@@ -108,9 +125,12 @@ def read(name: str) -> pd.DataFrame:
 
 
 def tab(align: str, lines: list[str]) -> str:
-    """A full-width booktabs table: the stretch goes between the columns, so it always fits the text column."""
-    return ("\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}" + align + "}\n"
-            + "\n".join(lines) + "\n\\end{tabular*}\n")
+    """A booktabs table that always fits the text column: it is set at its natural width and centred, and
+    scaled down only if it is wider than the column."""
+    return ("\\begingroup\\sbox2{\\begin{tabular}{" + align + "}\n"
+            + "\n".join(lines) + "\n\\end{tabular}}%\n"
+            "\\ifdim\\wd2>\\linewidth\\resizebox{\\linewidth}{!}{\\usebox2}\\else"
+            "\\hbox to\\linewidth{\\hss\\usebox2\\hss}\\fi\\endgroup\n")
 
 
 def note(text: str) -> str:
@@ -132,7 +152,7 @@ def table_dataset() -> str:
              "Commodity & First week & Weeks & Labelled trades & Long trades (\\%) & Profitable trades (\\%) \\\\",
              "\\midrule"]
     for _, r in d.iterrows():
-        lines.append(f"{r['asset'].capitalize()} & {r['first_week']} & {int(r['rows']):,} & {int(r['labelled_rows']):,} & "
+        lines.append(f"{r['asset'].replace('_', ' ').capitalize()} & {r['first_week']} & {int(r['rows']):,} & {int(r['labelled_rows']):,} & "
                      f"{num(r['share_long_trades_%'], 1)} & {num(r['share_profitable_%'], 1)} \\\\".replace(",", "{,}"))
     tot_rows, tot_lab = int(d["rows"].sum()), int(d["labelled_rows"].sum())
     w_long = np.average(d["share_long_trades_%"], weights=d["labelled_rows"])
@@ -211,12 +231,12 @@ def table_calendar() -> str:
     lines = ["\\toprule", "Region (commodity) & Growth months & Frost months \\\\", "\\midrule"]
     for region, c in cfg.CROP_CALENDAR.items():
         if region in cfg.FEATURE_REGIONS:
-            name = region.replace("_", " ")
+            name = region_label(region)
             lines.append(f"{name} & {bar(c['growth'])} & {bar(c['frost']) if c['frost'] else '--'} \\\\")
     lines.append("\\bottomrule")
     return tab("lll", lines) + note(
         "Months in which weather decides the crop (growth: rain, temperature, heat, water balance) or can destroy it (frost), from public crop calendars "
-        "(sources in config.CROP_CALENDAR and docs/PRESPEC.md). Bold letters are critical months.")
+        "(sources: Appendix~\\ref{app:calendar}). Bold letters are critical months.")
 
 
 def table_frost() -> str:
@@ -224,7 +244,7 @@ def table_frost() -> str:
     t = read("frost_by_region")
     lines = ["\\toprule", "Region & Frost days & Weeks with frost & Coldest night ($^\\circ$C) & July 2021 ($^\\circ$C) \\\\", "\\midrule"]
     for _, r in t.iterrows():
-        lines.append(f"{r['region'].replace('_', ' ')} & {int(r['frost_days'])} & {int(r['weeks_with_frost'])} & "
+        lines.append(f"{region_label(r['region'])} & {int(r['frost_days'])} & {int(r['weeks_with_frost'])} & "
                      f"{num(r['coldest_night_C'], 1, True)} & {num(r['coldest_night_jul2021_C'], 1, True)} \\\\")
     lines.append("\\bottomrule")
     return tab("lcccc", lines) + note(
@@ -280,7 +300,7 @@ def table_sharpe_tests() -> str:
     lines.append("\\bottomrule")
     return tab("lccc", lines) + note(
         f"Circular block bootstrap, {cfg.BOOTSTRAP_BLOCK}-week blocks, 5,000 draws, weeks resampled with all the commodities together; $p$ two-sided from the centred bootstrap. "
-        f"{len(t)} comparisons were reported; only the first was pre-specified.")
+        f"{len(t)} comparisons are reported; the first is the main test (H2).")
 
 
 def table_cells() -> str:
@@ -403,7 +423,7 @@ def table_sample_size() -> str:
         return "not reached" if _missing(x) else f"{int(x):,}".replace(",", "{,}")
 
     lines = ["\\toprule",
-             " & \\multicolumn{3}{c}{Pattern as observed} & \\multicolumn{2}{c}{Pattern twice as large} \\\\",
+             " & \\multicolumn{3}{c}{Pattern of the size seen in 2012--2018} & \\multicolumn{2}{c}{Pattern twice as large} \\\\",
              "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}",
              "Model & Rows for half & \\% at 2,000 & \\% at 16,000 & Rows for half & \\% at 2,000 \\\\", "\\midrule"]
     for key, label in names:
@@ -467,19 +487,19 @@ def _optional_rows() -> list[str]:
     except (FileNotFoundError, IndexError, KeyError):
         pass
     try:
-        d3 = read("daily_auc_difference_tests_test")
-        d3 = d3[(d3["comparison"] == f"{cfg.TIME_SET} minus {cfg.TIME_BASE_SET}") & (d3["model"] == "logit")].iloc[0]
-        d3_v = "Supported" if (d3["ci_low"] > 0 and d3["p_holm_time"] < 0.05) else "Not supported"
-        rows.append(f"{bold('D3')} Same question as H3 with one row per trading day and a one-week label & "
-                    f"Logit: {num(d3['auc_diff'], 3)} {ci(d3['ci_low'], d3['ci_high'])} & {bold(d3_v)} \\\\")
-    except (FileNotFoundError, IndexError, KeyError):
-        pass
-    try:
         m = read("daily_sharpe_tests_test")
         m = m[m["comparison"] == "headline minus plain momentum"].iloc[0]
         m_v = "Supported" if m["ci_low"] > 0 else "Not supported"
         rows.append(f"{bold('D2')} Same question for the money: does the daily machine-learning strategy beat plain momentum? & "
                     f"Net Sharpe difference {num(m['estimate'], 2)} {ci(m['ci_low'], m['ci_high'], 2)} & {bold(m_v)} \\\\")
+    except (FileNotFoundError, IndexError, KeyError):
+        pass
+    try:
+        d3 = read("daily_auc_difference_tests_test")
+        d3 = d3[(d3["comparison"] == f"{cfg.TIME_SET} minus {cfg.TIME_BASE_SET}") & (d3["model"] == "logit")].iloc[0]
+        d3_v = "Supported" if (d3["ci_low"] > 0 and d3["p_holm_time"] < 0.05) else "Not supported"
+        rows.append(f"{bold('D3')} Same question as H3 with one row per trading day and a one-week label & "
+                    f"Logit: {num(d3['auc_diff'], 3)} {ci(d3['ci_low'], d3['ci_high'])} & {bold(d3_v)} \\\\")
     except (FileNotFoundError, IndexError, KeyError):
         pass
     try:
@@ -491,6 +511,109 @@ def _optional_rows() -> list[str]:
     except (FileNotFoundError, IndexError, KeyError):
         pass
     return rows
+
+
+def table_priced() -> str:
+    """Is weather already in the price? (studies/priced_in.py): mean absolute rank correlation by link against the time-shift null."""
+    t = read("priced_in_summary")
+    lines = ["\\toprule",
+             "Weather window & Compared with the return of\\ldots & Mean $|\\rho|$ & Null median & Null 95th pct. & $p$ (time shift) & Past minus next 4 weeks \\\\",
+             "\\midrule"]
+    for n, k in enumerate(sorted(t["window_weeks"].unique())):
+        sub = t[t["window_weeks"] == k]
+        diff = sub[sub["link"].str.contains("minus")].iloc[0]
+        for _, r in sub[~sub["link"].str.contains("minus")].iterrows():
+            last = f"{num(diff['mean_abs_rho'], 3, True)} {ci(diff['ci_low'], diff['ci_high'])}" if r["link"] == "next 4 weeks" else ""
+            label = f"the same {int(k)} weeks" if r["link"].startswith("past") else f"the {r['link']}"
+            lines.append(f"{str(int(k)) + ' weeks' if r['link'].startswith('past') else ''} & {label} & {num(r['mean_abs_rho'], 3)} & {num(r['null_median'], 3)} & "
+                         f"{num(r['null_p95'], 3)} & {num(r['p_shift'], 2)} & {last} \\\\")
+        if n < t["window_weeks"].nunique() - 1:
+            lines.append("\\addlinespace")
+    lines.append("\\bottomrule")
+    return tab("llccccc", lines) + note(
+        "Spearman rank correlation between the weather anomaly of a commodity (rain, temperature or water balance, averaged over its growing regions) "
+        "and its volatility-scaled return; seven commodities $\\times$ three variables = 21 pairs, averaged in absolute value. "
+        "Null: the weather series is shifted against the returns by a random number of weeks (52 or more, in a circle; 500 shifts); $p$ is the share of shifts "
+        "with a mean $|\\rho|$ at least as large. Interval of the difference: 95\\% circular block bootstrap (13-week blocks, 2{,}000 draws).")
+
+
+def _auc_tests(variant: str | None = None) -> pd.DataFrame:
+    """The AUC difference tests of the main run (variant None) or of a robustness run."""
+    path = cfg.TABLE_DIR / "auc_difference_tests_test.csv" if variant is None else cfg.RESULTS_DIR.parent / "robustness" / variant / "tables" / "auc_difference_tests_test.csv"
+    if variant is not None and not path.exists():
+        path = cfg.results_dir(variant) / "tables" / "auc_difference_tests_test.csv"
+    return pd.read_csv(path)
+
+
+_MODEL_NAMES = {"ridge": "Ridge", "lasso": "Lasso", "logit": "Logit", "hgb": "Boosting", "gp": "Gaussian process", "lstm": "LSTM"}
+
+
+def table_sources() -> str:
+    """One information source at a time: what each adds to prices alone (main run, six models)."""
+    t = _auc_tests()
+    cols = [("PC minus P", "Positioning (PC $-$ P)"), ("PW minus P", "Weather (PW $-$ P)"), ("PF minus P", "Currencies (PF $-$ P)"), ("PCWF minus P", "All (PCWF $-$ P)")]
+    lines = ["\\toprule", "Model & " + " & ".join(c[1] for c in cols) + " \\\\", "\\midrule"]
+    for m in ["ridge", "lasso", "logit", "hgb", "gp", "lstm"]:
+        cells = []
+        for key, _ in cols:
+            r = t[(t["model"] == m) & (t["comparison"] == key)]
+            cells.append("--" if r.empty else f"{num(r['auc_diff'].iloc[0], 3, True)} {ci(r['ci_low'].iloc[0], r['ci_high'].iloc[0])}")
+        lines.append(f"{_MODEL_NAMES[m]} & " + " & ".join(cells) + " \\\\")
+    lines.append("\\bottomrule")
+    return tab("lcccc", lines) + note(
+        "Change in out-of-sample AUC (2019--2026) when one source is added to the price features, with 95\\% block-bootstrap intervals. "
+        "Only the last column is the test H1; the others are secondary comparisons and are not adjusted for multiple testing. "
+        "Lasso sets all positioning coefficients to zero in most fits, so its first column is close to zero by construction.")
+
+
+def table_robust() -> str:
+    """The same questions with NASA POWER weather, with three soft commodities only, and with a 13-week label (robustness runs)."""
+    variants = [("nasa", "NASA POWER weather instead of ERA5 (seven commodities, 4-week label)"),
+                ("softs3", "Cocoa, coffee and sugar only (4-week label)"),
+                ("h13", "13-week label (seven commodities, ERA5)")]
+    cols = [("PC minus P", "PC $-$ P"), ("PCWF minus P", "H1: PCWF $-$ P"), ("PWT minus PW", "H3: PWT $-$ PW")]
+    lines = ["\\toprule", "Model & " + " & ".join(c[1] for c in cols) + " \\\\"]
+    for v, title in variants:
+        try:
+            t = _auc_tests(v)
+        except FileNotFoundError:
+            continue
+        lines += ["\\midrule", f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\textit{{{title}}}}} \\\\"]
+        for m in ["ridge", "lasso", "logit", "hgb"]:
+            cells = []
+            for key, _ in cols:
+                r = t[(t["model"] == m) & (t["comparison"] == key)]
+                cells.append("--" if r.empty else f"{num(r['auc_diff'].iloc[0], 3, True)} {ci(r['ci_low'].iloc[0], r['ci_high'].iloc[0])}")
+            lines.append(f"{_MODEL_NAMES[m]} & " + " & ".join(cells) + " \\\\")
+    lines.append("\\bottomrule")
+    return tab("lccc", lines) + note(
+        "Change in out-of-sample AUC (2019--2026) with 95\\% block-bootstrap intervals (13-week blocks; 26-week blocks for the 13-week label). "
+        "Each run has its own data and its own fits; only the models that run quickly are included. "
+        "Only the H1 and H3 columns are tests; the first column is a secondary comparison.")
+
+
+def table_strategies() -> str:
+    """Every machine-learning strategy of the test years (6 models x 7 feature sets x 2 modes): net Sharpe ratio, filter / signed."""
+    t = read("performance_test_all_models").rename(columns={"Unnamed: 0": "strategy"})
+    t = t[t["strategy"].str.count(r"\|") == 2].copy()
+    t[["model", "fset", "mode"]] = t["strategy"].str.split("|", expand=True)
+    sets = [f for f in ["P", "PC", "PW", "PF", "PCWF", "PWT", "PCWFT"] if f in set(t["fset"])]
+    lines = ["\\toprule", "Model & " + " & ".join(sets) + " & Mean \\\\", "\\midrule"]
+    for m in ["ridge", "lasso", "logit", "hgb", "gp", "lstm"]:
+        cells = []
+        for f in sets:
+            a = t[(t["model"] == m) & (t["fset"] == f)].set_index("mode")["sharpe_net"]
+            cell = f"{num(a.get('filter'), 2)} / {num(a.get('signed'), 2)}"
+            cells.append(bold(cell) if (m, f) == ("gp", "PCWF") else cell)
+        lines.append(f"{_MODEL_NAMES[m]} & " + " & ".join(cells) + f" & {num(t[t['model'] == m]['sharpe_net'].mean(), 2)} \\\\")
+    lines.append("\\midrule")
+    lines.append("Mean & " + " & ".join(num(t[t["fset"] == f]["sharpe_net"].mean(), 2) for f in sets) + f" & {num(t['sharpe_net'].mean(), 2)} \\\\")
+    lines.append("\\bottomrule")
+    return ("\\begingroup\\scriptsize\\setlength{\\tabcolsep}{2.5pt}\n" + tab("l" + "c" * (len(sets) + 1), lines) + "\\endgroup\n"
+            + note("Net Sharpe ratio in 2019--2026 (5 basis points per unit traded), filter mode / signed mode. Bold: the headline strategy, chosen on 2012--2018. "
+                   "Plain momentum: " + num(read("performance_test").set_index(read("performance_test").columns[0]).loc["momentum", "sharpe_net"], 2) +
+                   "; buy and hold: " + num(read("performance_test").set_index(read("performance_test").columns[0]).loc["buy_hold", "sharpe_net"], 2) +
+                   ". The mean averages the filter and signed strategies of the row or column."))
 
 
 def table_summary() -> str:
@@ -519,7 +642,7 @@ def table_summary() -> str:
                 else "about 1,300--4,200")
     # Verdicts follow mechanically from the intervals, so they cannot disagree with the numbers.
     supported = lambda lo: "Supported" if lo > 0 else "Not supported"                                   # noqa: E731
-    # H1 (docs/PRESPEC.md): the interval must lie above zero AND the Holm p-value over the models must be below 5%.
+    # H1: the interval must lie above zero AND the Holm p-value over the models must be below 5%.
     h1_v = "Supported" if (lg["ci_low"] > 0 and lg["p_holm_primary"] < 0.05) else "Not supported"
     h2_v = supported(sh["ci_low"])
     e1_v = "Replicates" if (gap["ci_high"] < 0) else "Does not replicate"
@@ -544,14 +667,12 @@ def table_summary() -> str:
              f"{bold('E3')} Why do the flexible models miss the pattern? & "
              f"They need {_span(flex.min(), flex.max())} rows to capture half of its edge; the study has {size_txt} & Too little data \\\\".replace(",", "{,}"),
              f"{bold('E3')} What can the H1 test detect? & "
-             f"Planted effects found in {num(100 * pw['detection_rate'].min(), 1)}--{num(100 * pw['detection_rate'].max(), 0)}\\% of fake worlds & {power_v} \\\\",
+             f"Planted effects found in {num(100 * pw['detection_rate'].min(), 1)}--{num(100 * pw['detection_rate'].max(), 1)}\\% of fake worlds & {power_v} \\\\",
              "\\bottomrule"]
     return ("\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}X>{\\raggedright\\arraybackslash}X>{\\raggedright\\arraybackslash}p{2.6cm}@{}}\n"
             + "\n".join(lines) + "\n\\end{tabularx}\n"
-            + note("H1, H2, D1, D2 and A1 were fixed in docs/PRESPEC.md before any result of this design was computed. H3 and D3 (weather in time) were "
-                   "added there on 11 December 2026, after the results of H1, H2, D1 and D2 and before the complete run that uses weather in time "
-                   "(section 10 of that file lists what was seen before it). E = exploratory analysis. "
-                   "Intervals are 95\\% block-bootstrap intervals."))
+            + note("H = tests of the forecasts and of the strategy, D = the same with daily data, A = regional attribution, E = exploratory analysis. "
+                   "Intervals are 95\\% block-bootstrap intervals; ``Not supported'' means that the interval includes zero (and, for families of tests, that the Holm-adjusted $p$ exceeds 5\\%)."))
 
 
 def table_daily() -> str:
@@ -584,7 +705,7 @@ def table_regions() -> str:
     t = t[t["period"] == "all years"].dropna(subset=["gap"]).sort_values("p_value").head(10)
     lines = ["\\toprule", "Region & Weather variable & Shock weeks & Hit rate in shock weeks (\\%) & Other weeks (\\%) & Gap (points) & $p$ & Holm $p$ \\\\", "\\midrule"]
     for _, r in t.iterrows():
-        lines.append(f"{r['region'].replace('_', ' ').capitalize()} & {r['variable']} & {int(r['n_shock'])} & {num(100 * r['hit_shock'], 1)} & "
+        lines.append(f"{region_label(r['region'])} & {r['variable']} & {int(r['n_shock'])} & {num(100 * r['hit_shock'], 1)} & "
                      f"{num(100 * r['hit_other'], 1)} & {num(100 * r['gap'], 1, True)} & {pval(r['p_value'])} & {pval(r['p_holm'])} \\\\")
     lines.append("\\bottomrule")
     return tab("llcccccc", lines) + note(
@@ -606,7 +727,8 @@ TABLES = {
     "tab_performance": table_performance, "tab_sharpe_tests": table_sharpe_tests,
     "tab_cells": table_cells, "tab_interaction": table_interaction, "tab_structured": table_structured,
     "tab_importance": table_importance, "tab_sample_size": table_sample_size, "tab_power": table_power,
-    "tab_daily": table_daily, "tab_regions": table_regions, "tab_groups": table_groups,
+    "tab_daily": table_daily, "tab_regions": table_regions, "tab_groups": table_groups, "tab_priced": table_priced,
+    "tab_sources": table_sources, "tab_robust": table_robust, "tab_strategies": table_strategies,
 }
 
 

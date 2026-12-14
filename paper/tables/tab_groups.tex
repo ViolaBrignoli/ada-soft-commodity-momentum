@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc}
+\begingroup\sbox2{\begin{tabular}{llcc}
 \toprule
 Model & Feature set & original softs & added assets \\
 \midrule
@@ -45,6 +45,7 @@ LSTM & PCWF & 0.554 & 0.544 \\
 LSTM & PWT & 0.519 & 0.496 \\
 LSTM & PCWFT & 0.524 & 0.505 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Out-of-sample AUC in the test years by group of commodities.}

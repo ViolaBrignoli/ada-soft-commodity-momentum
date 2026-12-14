@@ -52,6 +52,7 @@ def steps(fast: bool, download: bool, robustness: bool, simulations: bool) -> li
         ("studies", "stacked against main", "ada.studies.stacking", [], {}),
         ("studies", "regional weather attribution", "ada.studies.regions", quick, {}),
         ("studies", "daily analysis, one-week label", "ada.studies.daily", quick, {}),
+        ("studies", "is weather already in the price?", "ada.studies.priced_in", quick, {}),
     ]
     if simulations:
         out += [("simulations", "power analysis (fake data)", "ada.studies.power", quick, {}),

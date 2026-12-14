@@ -5,7 +5,7 @@ power.py
 Stage 5 (supplementary, fake data): a POWER ANALYSIS of the main test.
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 WHY. If adding positioning, weather and currencies to prices does not improve out-of-sample forecasts of
 momentum trades, that can mean two very different things:
@@ -19,7 +19,7 @@ size is planted: momentum reverses when speculators are crowded in the trend's
 direction, and weather shocks strengthen or weaken the trend. The effect is
 scaled by a "strength" from 0 (nothing to find) upwards. In every fake world
 the SAME pipeline as for the real data is run (cleaning, features, purged
-walk-forward on the test years, logistic regression) and the SAME pre-registered
+walk-forward on the test years, logistic regression) and the SAME main
 test is applied: is the AUC of prices + positioning + weather (PCWF) higher than
 the AUC of prices only (P), with a 95% block-bootstrap interval above zero?
 
@@ -91,7 +91,7 @@ def workdir(path):
 
 
 def one_world(strength: float, seed: int) -> dict:
-    """Build one fake world, run the pipeline and the pre-registered test, return the summary."""
+    """Build one fake world, run the pipeline and the main test, return the summary."""
     with tempfile.TemporaryDirectory(prefix="ada_power_") as tmp, workdir(tmp):
         synthetic.make_raw_data(tmp, "planted", seed=seed, strength=strength)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -166,7 +166,7 @@ def fig_power(summary: pd.DataFrame, name: str = "fig_power") -> None:
     ax.set_xlabel("Strength of the planted effect (share of momentum trades that win in that fake world)", fontsize=8)
     ax.set_ylabel("Fake worlds where the test detects it, %")
     ax.set_ylim(-3, 103)
-    ax.set_title("What could this study detect? Power of the pre-registered test", loc="left")
+    ax.set_title("What could this study detect? Power of the H1 test", loc="left")
     # reference lines are explained in a legend below the plot, so no text sits on the lines
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=1, fontsize=7.5)
     fig.tight_layout()

@@ -7,7 +7,7 @@ weather-in-time design (the H3 table and the crop-calendar table) must build fro
 No data, no model: the result files are small tables written by the test.
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 """
 
 import tempfile
@@ -76,7 +76,7 @@ def test_frost_table_reports_regions_where_the_threshold_never_triggers():
          "coldest_night_C": -4.1, "coldest_night_jul2021_C": 19.0}]).to_csv(cfg.TABLE_DIR / "frost_by_region.csv", index=False)
     rows = _body_rows(pt.table_frost())[1:]
     assert len(rows) == 2 and all(r.endswith("\\\\") and r.count("&") == 4 for r in rows)
-    assert rows[0].startswith("minas gerais coffee & 0 & 0 &") and "2.4" in rows[0]
+    assert rows[0].startswith("Minas Gerais (coffee) & 0 & 0 &") and "2.4" in rows[0]
     assert "$-$4.1" in rows[1]
 
 

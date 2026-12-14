@@ -3,7 +3,7 @@ features.py
 ===========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Stage 2: builds, for every (Friday, commodity), the features a decision may
 use, the primary momentum trade, and the labels that say how it turned out.
@@ -45,7 +45,7 @@ LABELS
   t1       = date the label is fully known (date + 4 weeks): used to purge
              training rows that overlap the test period.
 
-Output: data/processed/dataset.csv          (one row per date and asset: the pre-registered trade,
+Output: data/processed/dataset.csv          (one row per date and asset: the main trade,
                                               momentum sign over PRIMARY_LOOKBACK = 52 weeks)
         data/processed/dataset_stacked.csv  (one row per date, asset and lookback in STACK_LOOKBACKS:
                                               the same trade judged under 13-, 26- and 52-week
@@ -241,7 +241,7 @@ def asset_features(d: pd.DataFrame, lookback: int = cfg.PRIMARY_LOOKBACK) -> pd.
     Features and labels for one asset. `d` is indexed by Friday, sorted.
 
     `lookback` (weeks) decides the side of the trade: sign of the volatility-scaled return over that
-    window. The default, 52, is the pre-registered trade. Every feature except the side and what
+    window. The default, 52, is the main trade. Every feature except the side and what
     depends on it (the dir_ features and the labels) is identical for every lookback.
     """
     out = pd.DataFrame(index=d.index)
@@ -323,7 +323,7 @@ def _assemble(lookbacks: tuple, stacked: bool) -> pd.DataFrame:
 
 
 def build_dataset(save: bool = True) -> pd.DataFrame:
-    """The pre-registered trade: one row per (Friday, commodity), side = sign of the 52-week momentum."""
+    """The main trade: one row per (Friday, commodity), side = sign of the 52-week momentum."""
     ds = _assemble((cfg.PRIMARY_LOOKBACK,), stacked=False)
     if save:
         cfg.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

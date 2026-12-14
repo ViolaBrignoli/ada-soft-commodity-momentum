@@ -1,21 +1,22 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc}
+\begingroup\sbox2{\begin{tabular}{lcccc}
 \toprule
 Region & Frost days & Weeks with frost & Coldest night ($^\circ$C) & July 2021 ($^\circ$C) \\
 \midrule
-ivory coast cocoa & 0 & 0 & \phantom{$-$}15.0 & \phantom{$-$}20.9 \\
-ghana cocoa & 0 & 0 & \phantom{$-$}17.4 & \phantom{$-$}20.5 \\
-minas gerais coffee & 0 & 0 & \phantom{$-$}2.4 & \phantom{$-$}3.2 \\
-central highlands coffee & 0 & 0 & \phantom{$-$}11.5 & \phantom{$-$}21.6 \\
-centre south sugar & 0 & 0 & \phantom{$-$}4.7 & \phantom{$-$}4.8 \\
-maharashtra sugar & 0 & 0 & \phantom{$-$}11.4 & \phantom{$-$}21.2 \\
-sao paulo orange juice & 0 & 0 & \phantom{$-$}4.7 & \phantom{$-$}5.3 \\
-florida orange juice & 67 & 41 & $-$4.1 & \phantom{$-$}22.3 \\
-iowa corn & 4495 & 843 & $-$37.5 & \phantom{$-$}13.7 \\
-illinois soybeans & 3950 & 797 & $-$30.1 & \phantom{$-$}12.6 \\
-mato grosso soybeans & 0 & 0 & \phantom{$-$}10.4 & \phantom{$-$}12.6 \\
-kansas wheat & 3476 & 727 & $-$25.8 & \phantom{$-$}16.7 \\
-krasnodar wheat & 3134 & 662 & $-$28.7 & \phantom{$-$}16.9 \\
+Ivory Coast (cocoa) & 0 & 0 & \phantom{$-$}15.0 & \phantom{$-$}20.9 \\
+Ghana (cocoa) & 0 & 0 & \phantom{$-$}17.4 & \phantom{$-$}20.5 \\
+Minas Gerais (coffee) & 0 & 0 & \phantom{$-$}2.4 & \phantom{$-$}3.2 \\
+Central Highlands (coffee) & 0 & 0 & \phantom{$-$}11.5 & \phantom{$-$}21.6 \\
+Centre-South (sugar) & 0 & 0 & \phantom{$-$}4.7 & \phantom{$-$}4.8 \\
+Maharashtra (sugar) & 0 & 0 & \phantom{$-$}11.4 & \phantom{$-$}21.2 \\
+S\~ao Paulo (orange juice) & 0 & 0 & \phantom{$-$}4.7 & \phantom{$-$}5.3 \\
+Florida (orange juice) & 67 & 41 & $-$4.1 & \phantom{$-$}22.3 \\
+Iowa (corn) & 4495 & 843 & $-$37.5 & \phantom{$-$}13.7 \\
+Illinois (soybeans) & 3950 & 797 & $-$30.1 & \phantom{$-$}12.6 \\
+Mato Grosso (soybeans) & 0 & 0 & \phantom{$-$}10.4 & \phantom{$-$}12.6 \\
+Kansas (wheat) & 3476 & 727 & $-$25.8 & \phantom{$-$}16.7 \\
+Krasnodar (wheat) & 3134 & 662 & $-$28.7 & \phantom{$-$}16.9 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize A frost day is a day with a minimum air temperature of 2$^\circ$C or below, from the ERA5 reanalysis (25 km grid), over 1651 weeks per region. Where the count is zero the frost feature is constant: the grid does not resolve the cold air that pools in valleys, so the frost of July 2021 in the Brazilian coffee belt is not seen at the threshold (last column: the coldest night of that month).}

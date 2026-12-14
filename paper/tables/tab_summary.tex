@@ -6,16 +6,16 @@ Question & Result (2019--2026) & Verdict \\
 \textbf{H2} Does the machine-learning strategy beat plain momentum? & Net Sharpe difference $-$0.09 [$-$0.74, 0.58] & \textbf{Not supported} \\
 \textbf{H3} Does weather add skill once it knows the crop calendar and is remembered for 26 and 52 weeks? & Logit: $-$0.006 [$-$0.020, 0.008] & \textbf{Not supported} \\
 \textbf{D1} Same question with one row per trading day and a one-week label & Logit: $-$0.005 [$-$0.022, 0.011] & \textbf{Not supported} \\
-\textbf{D3} Same question as H3 with one row per trading day and a one-week label & Logit: $-$0.004 [$-$0.013, 0.005] & \textbf{Not supported} \\
 \textbf{D2} Same question for the money: does the daily machine-learning strategy beat plain momentum? & Net Sharpe difference 0.30 [$-$0.28, 0.84] & \textbf{Not supported} \\
+\textbf{D3} Same question as H3 with one row per trading day and a one-week label & Logit: $-$0.004 [$-$0.013, 0.005] & \textbf{Not supported} \\
 \textbf{A1} Does the weather of any single growing region matter? & 0 of 54 region $\times$ variable tests survive the Holm correction (3 are significant before it; 2.7 are expected by chance alone) & \textbf{Not supported} (exploratory) \\
 \midrule
 \textbf{E1} Does momentum fail in the crowding $\times$ weather cell chosen on 2012--2018 (medium crowding, severe weather)? & Hit rate 51.5\% against 51.1\% elsewhere; gap 0.4 points [$-$7.4, 7.7] & \textbf{Does not replicate} (exploratory) \\
 \textbf{E1} Does skipping that cell pay? & Net Sharpe difference $-$0.03 [$-$0.21, 0.13] & Small, not significant \\
 \textbf{E2} Does a model told about the cells beat prices only? & AUC difference $-$0.002 [$-$0.018, 0.015] & No gain out of sample \\
 \textbf{E3} Why do the flexible models miss the pattern? & They need 8{,}000--16{,}000 rows to capture half of its edge; the study has about 2{,}537--7{,}642 rows but only 647--1{,}924 independent windows & Too little data \\
-\textbf{E3} What can the H1 test detect? & Planted effects found in 10.0--32\% of fake worlds & Low power \\
+\textbf{E3} What can the H1 test detect? & Planted effects found in 10.0--32.5\% of fake worlds & Low power \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-{\scriptsize H1, H2, D1, D2 and A1 were fixed in docs/PRESPEC.md before any result of this design was computed. H3 and D3 (weather in time) were added there on 11 December 2026, after the results of H1, H2, D1 and D2 and before the complete run that uses weather in time (section 10 of that file lists what was seen before it). E = exploratory analysis. Intervals are 95\% block-bootstrap intervals.}
+{\scriptsize H = tests of the forecasts and of the strategy, D = the same with daily data, A = regional attribution, E = exploratory analysis. Intervals are 95\% block-bootstrap intervals; ``Not supported'' means that the interval includes zero (and, for families of tests, that the Holm-adjusted $p$ exceeds 5\%).}

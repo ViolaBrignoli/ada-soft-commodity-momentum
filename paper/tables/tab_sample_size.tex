@@ -1,6 +1,6 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc}
+\begingroup\sbox2{\begin{tabular}{lccccc}
 \toprule
- & \multicolumn{3}{c}{Pattern as observed} & \multicolumn{2}{c}{Pattern twice as large} \\
+ & \multicolumn{3}{c}{Pattern of the size seen in 2012--2018} & \multicolumn{2}{c}{Pattern twice as large} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
 Model & Rows for half & \% at 2,000 & \% at 16,000 & Rows for half & \% at 2,000 \\
 \midrule
@@ -11,6 +11,7 @@ Boosting & 16{,}000 & 17 & 60 & 4{,}000 & 40 \\
 Gaussian process$^{\dagger}$ & not reached & 11 & -- & not reached & 15 \\
 \rowcolor{rowgray} Logit told the hypothesis & 500 & 73 & 95 & 500 & 88 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Simulated world with two effect cells (hit rates about 39\% and 57\% against 51\% elsewhere). ``Rows for half'': smallest training size (of 500, 1,000, 2,000, 4,000, 8,000, 16,000) at which the model captures at least half of the AUC edge of the best possible forecast; ``\% at $n$'': share of that edge captured with $n$ rows (average of 12 simulated worlds). $^{\dagger}$The Gaussian process was run only up to 2,000 rows, since its cost grows with the cube of the sample size.}

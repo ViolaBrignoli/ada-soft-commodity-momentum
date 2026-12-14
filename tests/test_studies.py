@@ -3,7 +3,7 @@ test_studies.py
 ===============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Automated checks of the studies that go beyond the main forecast comparison, of the report layer and of the
 one-command runner, on FAKE data. Nothing here touches the real data.

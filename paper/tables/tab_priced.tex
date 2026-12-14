@@ -1,0 +1,16 @@
+\begingroup\sbox2{\begin{tabular}{llccccc}
+\toprule
+Weather window & Compared with the return of\ldots & Mean $|\rho|$ & Null median & Null 95th pct. & $p$ (time shift) & Past minus next 4 weeks \\
+\midrule
+4 weeks & the same 4 weeks & 0.039 & 0.041 & 0.057 & 0.58 &  \\
+ & the next 4 weeks & 0.032 & 0.041 & 0.056 & 0.84 & \phantom{$-$}0.007 [$-$0.025, 0.033] \\
+ & the next 13 weeks & 0.037 & 0.053 & 0.076 & 0.91 &  \\
+\addlinespace
+13 weeks & the same 13 weeks & 0.067 & 0.074 & 0.100 & 0.65 &  \\
+ & the next 4 weeks & 0.040 & 0.044 & 0.064 & 0.69 & \phantom{$-$}0.027 [$-$0.005, 0.071] \\
+ & the next 13 weeks & 0.062 & 0.072 & 0.100 & 0.77 &  \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
+\par\smallskip
+{\scriptsize Spearman rank correlation between the weather anomaly of a commodity (rain, temperature or water balance, averaged over its growing regions) and its volatility-scaled return; seven commodities $\times$ three variables = 21 pairs, averaged in absolute value. Null: the weather series is shifted against the returns by a random number of weeks (52 or more, in a circle; 500 shifts); $p$ is the share of shifts with a mean $|\rho|$ at least as large. Interval of the difference: 95\% circular block bootstrap (13-week blocks, 2{,}000 draws).}

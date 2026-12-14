@@ -3,7 +3,7 @@ test_signals.py
 ===============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Automated checks of the signals added to the weekly analysis (weather and climate, producer currencies), of the
 configuration switches and of the regional analysis, on FAKE data and fake web responses.
@@ -376,7 +376,7 @@ def test_timing_and_memory_features_do_not_use_the_future():
 
 
 def test_adding_weather_in_time_leaves_the_weather_block_untouched():
-    """The pre-specified W columns must be exactly what they were before T existed (5 windows of one definition)."""
+    """The original W columns must be exactly what they were before T existed (5 windows of one definition)."""
     tmp, panel, weather, ds = world("planted")
     cw = features.commodity_weather(weather).set_index(["date", "asset"]).sort_index()
     for col in cfg.WEATHER_LEVEL:

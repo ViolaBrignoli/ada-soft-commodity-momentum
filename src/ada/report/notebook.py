@@ -3,7 +3,7 @@ notebook.py
 ===========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 The few lines that all six notebooks share live here (course requirement 4.9: code used in more than one place is
 a module, not a copy): the pandas display options and one line saying what the notebook is about to run.

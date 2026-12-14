@@ -3,7 +3,7 @@ plotting.py
 ===========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Every figure of the paper is produced by a function in this file and saved as
 PDF (for the LaTeX paper) in results/figures/ and as a small PNG in results/figures/preview/ (for quick viewing).

@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc}
+\begingroup\sbox2{\begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{AUC by feature set} & \multicolumn{3}{c}{D3: PWT minus PW} & PCWFT minus PCWF \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-9}
@@ -9,6 +9,7 @@ Lasso & \textbf{0.509} & 0.503 & \textbf{0.509} & 0.503 & $-$0.006 & [$-$0.018, 
 Logit & \textbf{0.514} & 0.509 & 0.512 & 0.508 & $-$0.004 & [$-$0.013, 0.005] & 0.327 & $-$0.004 \\
 Boosting & \textbf{0.514} & 0.507 & 0.511 & 0.501 & $-$0.007 & [$-$0.019, 0.004] & 0.193 & $-$0.009 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Out-of-sample AUC on the 2019--2026 test years; bold: highest AUC of the row among these four sets. PWT adds to PW the weather in time: the 13-week anomalies weighted by the share of the window in the critical months of each growing region (crop calendar) and the rain and water-balance anomalies over 26 and 52 weeks (memory). PCWFT adds the same to PCWF. One row per trading day{,} label = the next 5 trading days. Intervals: 95\% circular block bootstrap (65-day blocks{,} 2{,}000 draws); $p$ two-sided.}

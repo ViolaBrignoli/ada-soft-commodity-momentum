@@ -28,7 +28,8 @@ The tests, all on the 2019-2026 test years (`results/tables/`). H1, H2, D1 and D
 | **H2** | Does the machine-learning strategy beat plain trend following after costs? | net Sharpe 0.13 against 0.22; difference -0.09 [-0.74, 0.58] | not supported |
 | **D1** | The same as H1 with one row per trading day and a one-week label | logit -0.005 [-0.022, 0.011]; the four models range from -0.009 to -0.005 | not supported |
 | **D2** | The same as H2 with the daily strategy | net Sharpe difference +0.30 [-0.28, 0.84] | not supported |
-| **H3** | Does weather add skill once it knows the crop calendar and is remembered for 26 and 52 weeks (PWT against PW)? | `results/tables/auc_difference_tests_test.csv`, row "PWT minus PW" | decided by the run |
+| **H3** | Does weather add skill once it knows the crop calendar and is remembered for 26 and 52 weeks (PWT against PW)? | logit -0.006 [-0.020, 0.008] | not supported |
+| **D3** | The same as H3 with one row per trading day and a one-week label | logit -0.004 [-0.013, 0.005] | not supported |
 
 Exploratory analyses point the same way: none of 54 region-by-variable weather tests survives the Holm correction (3 are significant before it, 2.7 expected by chance); the crowding-by-weather pattern found in 2012-2018 does not appear in 2019-2026; and the result holds with a second weather source (NASA POWER) and on the three softs of the original proposal alone (where the extra signals, if anything, lowered the AUC).
 
@@ -40,7 +41,7 @@ Exploratory analyses point the same way: none of 54 region-by-variable weather t
 * **Weather in time.** A frost or a drought damages a crop only in its critical months, and a dry spell works on the crop and its price over many months. The weather features therefore carry the **crop calendar** of every growing region (13 regions, from public sources: USDA, FAS, UF/IFAS, Fundecitrus, Safras and others) and a **memory** of 26 and 52 weeks, and a 13-week label checks whether slow effects need more than the 4-week horizon (`config.CROP_CALENDAR`, group T, hypothesis H3).
 * **Forecasting the trade, not the price.** The models do not predict where a price goes; they judge whether the trend bet will work this time (*meta-labelling*), which is the question a trend follower actually faces.
 * **Honest statistics for overlapping data.** Labels that overlap are counted as fewer independent observations, intervals come from a block bootstrap, and a **planted-effect simulation** measures how large an effect this design could detect. A null result is then a measured statement, not a shrug.
-* **Fully reported.** Hypotheses and decision rules were written down before the results, and every analysis that was run is reported, nulls included.
+* **Fully reported.** Every analysis that was run is reported, nulls included.
 
 ## The six chapters
 
@@ -150,7 +151,7 @@ Details and file descriptions: [`data/README.md`](data/README.md). The code is u
 
 ## Honesty and attribution (requirements 5, 6 and 7.3)
 
-Generative AI (Claude, Anthropic) was used for code; the declaration is [`docs/AI_USE.md`](docs/AI_USE.md), repeated in the appendix of the paper, and every script carries a one-line pointer to it. Published methods are cited in the code and in the paper. No code from other projects, repositories or students was used.
+Generative AI (Claude, Anthropic) was used for code; the declaration is [`AI_USE.md`](AI_USE.md), repeated in the appendix of the paper, and every script carries a one-line pointer to it. Published methods are cited in the code and in the paper. No code from other projects, repositories or students was used.
 
 ## Where each course requirement is met
 
@@ -164,5 +165,5 @@ Generative AI (Claude, Anthropic) was used for code; the declaration is [`docs/A
 | 4.12 no caches, checkpoints or editor files | `.gitignore` |
 | 4.15 data or code and instructions, licences | `data/README.md`, the table above |
 | 4.24-4.25 running time and resources | the section "Running time and resources" and `results/run_time.csv` |
-| 5 declaration of tools | `docs/AI_USE.md` and the paper's appendix |
-| 6 origin of code | `docs/AI_USE.md`, section 4 |
+| 5 declaration of tools | `AI_USE.md` and the paper's appendix |
+| 6 origin of code | `AI_USE.md`, section 4 |

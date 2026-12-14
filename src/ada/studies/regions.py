@@ -3,9 +3,9 @@ regions.py
 ==========
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
-Stage 5 study (exploratory, pre-specified in docs/PRESPEC.md): WHERE does the weather that matters fall?
+Stage 5 study (exploratory): WHERE does the weather that matters fall?
 
 The main analysis pools all growing regions of a commodity into one weather signal. This stage opens the signal up
 and asks, region by region, whether a weather shock there goes together with the 52-week momentum trade of its

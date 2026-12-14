@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc}
+\begingroup\sbox2{\begin{tabular}{llcccc}
 \toprule
  & & \multicolumn{3}{c}{Mean AUC lost when shuffled} & Years with \\
 \cmidrule(lr){3-5}
@@ -19,6 +19,7 @@ Boosting, all features & Prices & \phantom{$-$}0.010 & \phantom{$-$}0.010 & \pha
 Structured logit & Prices & \phantom{$-$}0.033 & \phantom{$-$}0.016 & \phantom{$-$}0.047 & 93 \\
  & Crowding $\times$ weather cells & \phantom{$-$}0.004 & \phantom{$-$}0.003 & \phantom{$-$}0.005 & 53 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Permutation importance: in each test year the values of one feature group are shuffled across rows (10 repeats) and the fall in AUC is recorded. A positive number means the group helps the forecast; a negative number means shuffling it \emph{improved} the forecast. Fifteen test years (2012--2026); percentages are shares of years with a positive loss.}

@@ -3,7 +3,7 @@ walkforward.py
 ==============
 
 AI use: written with Claude (Anthropic) as a coding assistant; reviewed, run and understood by the author
-(declaration in docs/AI_USE.md and in the appendix of the paper).
+(declaration in AI_USE.md and in the appendix of the paper).
 
 Stage 3: fits every model on every feature set, year by year, always on the
 past only, and saves the out-of-sample predictions.
@@ -14,7 +14,7 @@ known before 1 January of Y (see validation.py) and then predicts the rows of
 year Y. Nothing predicted here was ever seen in training.
 
 TWO TRAINING REGIMES (same models, same years, same test rows)
-  primary   the models are trained on the pre-registered trade only (side = sign of the 52-week
+  primary   the models are trained on the main trade only (side = sign of the 52-week
             momentum): data/processed/<variant>/dataset.csv. Output: data/processed/<variant>/predictions.csv
   stacked   the models are trained on the same trade under 13-, 26- and 52-week momentum
             (data/processed/<variant>/dataset_stacked.csv, one extra feature telling the model which lookback

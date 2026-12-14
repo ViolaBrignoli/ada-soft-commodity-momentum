@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc}
+\begingroup\sbox2{\begin{tabular}{lccccc}
 \toprule
  & \multicolumn{3}{c}{AUC} & \multicolumn{2}{c}{Difference (95\% interval)} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-6}
@@ -7,6 +7,7 @@ Years & P & PCWF & PS & PS $-$ P & PS $-$ PCWF \\
 2012--2018 & 0.508 & 0.505 & 0.506 & $-$0.003 [$-$0.018, 0.011] & \phantom{$-$}0.001 [$-$0.029, 0.032] \\
 2019--2026 & 0.544 & 0.549 & 0.542 & $-$0.002 [$-$0.018, 0.015] & $-$0.007 [$-$0.033, 0.021] \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize PS = prices plus the nine crowding $\times$ weather cells, in a logit; PCWF and P are the all-features and prices-only logits of Table~\ref{tab:auc}. The cells were first seen on 2012--2018, so the 2012--2018 row is partly in-sample by design. Intervals: 95\% block bootstrap.}

@@ -1,4 +1,4 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc}
+\begingroup\sbox2{\begin{tabular}{lccccc}
 \toprule
 Planted effect & Fake worlds & Mean AUC gain (PCWF $-$ P) & H1 test detects it (\%) & Momentum hit rate (\%) & Momentum Sharpe \\
 \midrule
@@ -9,6 +9,7 @@ Planted effect & Fake worlds & Mean AUC gain (PCWF $-$ P) & H1 test detects it (
 1 & 40 & \phantom{$-$}0.011 & 17.5 & 55.8 & \phantom{$-$}1.51 \\
 1.5 & 40 & \phantom{$-$}0.013 & 32.5 & 58.6 & \phantom{$-$}2.41 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize Each fake world has the calendar, size and structure of the real study; the effect planted is a crowding reversal plus a weather amplifier (not the cell found in the data). ``Detects'': the 95\% interval of the AUC gain of the logit with all features over prices only lies above zero. In the world without an effect the test should detect something in at most 5\% of worlds.}

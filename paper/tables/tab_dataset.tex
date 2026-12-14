@@ -1,17 +1,18 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc}
+\begingroup\sbox2{\begin{tabular}{lccccc}
 \toprule
 Commodity & First week & Weeks & Labelled trades & Long trades (\%) & Profitable trades (\%) \\
 \midrule
 Cocoa & 2004-03-05 & 1{,}170 & 1{,}166 & 59.7 & 45.5 \\
 Coffee & 2004-03-05 & 1{,}174 & 1{,}170 & 58.0 & 51.9 \\
 Corn & 2004-03-05 & 1{,}073 & 1{,}069 & 55.6 & 51.3 \\
-Orange_juice & 2004-03-05 & 1{,}075 & 1{,}071 & 55.2 & 50.8 \\
+Orange juice & 2004-03-05 & 1{,}075 & 1{,}071 & 55.2 & 50.8 \\
 Soybeans & 2004-03-05 & 1{,}075 & 1{,}071 & 52.8 & 52.8 \\
 Sugar & 2004-03-05 & 1{,}165 & 1{,}161 & 50.3 & 53.7 \\
 Wheat & 2003-12-19 & 1{,}183 & 1{,}179 & 51.6 & 48.6 \\
 \midrule
 \textbf{All} & 2003-12-19 & 7{,}915 & 7{,}887 & 54.7 & 50.6 \\
 \bottomrule
-\end{tabular*}
+\end{tabular}}%
+\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\usebox2}\else\hbox to\linewidth{\hss\usebox2\hss}\fi\endgroup
 \par\smallskip
 {\scriptsize A trade is the weekly momentum position in one commodity; it is \emph{labelled} when its four-week outcome is known. The last week is 2026-08-28. All feature sets share exactly these rows. Shares for ``All'' are weighted by labelled trades.}
