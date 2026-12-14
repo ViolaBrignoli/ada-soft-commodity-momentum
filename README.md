@@ -89,8 +89,7 @@ Every step is safe to repeat; a failing step stops the run and says which stage 
 ## What is in the repository
 
 ```
-README.md  LICENSE  requirements.txt  run.py
-docs/        AI_USE.md (declaration of tools)
+README.md  LICENSE  requirements.txt  run.py  AI_USE.md (declaration of tools)
 src/ada/     config.py            every setting in one place (dates, assets, regions, thresholds, seeds)
              data/                data_pull, cleaning, synthetic (fake data for tests and the power analysis)
              prep/                features (weekly), daily (one row per trading day)
